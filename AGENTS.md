@@ -73,7 +73,7 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
   `Docs/types.md`. See
   [Integrating a new data type](../unite-meta/docs/integrating-a-data-type.md).
 - **Types without support yet**: radiomics (`img-rad`) and drug screenings
-  (`spe-drg`) are defined but not routed (Jira UND-1077). CT (`ct`) is routed,
+  (`spe-drg`) are defined but not routed (dkfz-unite/unite-tracking#89). CT (`ct`) is routed,
   but CT is a planned future type and the images feed has no CT endpoint yet.
 - **Caches** are keyed by relative path only. Changing a file does not trigger
   a new upload. Sample and result sheets are re-read every pass and each listed
@@ -84,7 +84,7 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
   (donors, treatments, specimens, interventions) are cached as a whole. Resubmission is
   done manually by an administrator, which is intended for now (owner,
   2026-10-12); change detection for data sheets and a management UI (portal
-  plugin) are planned (Jira UND-1078, UND-1079).
+  plugin) are planned (Improvements and Ideas, dkfz-unite/unite-tracking#35).
 - **Paths** from sheets must stay inside the configured folder
   (`ValidateFilePath`); keep this check for any new path input.
 - Uploads go through the portal, so they pass the portal's worker-token check
@@ -101,5 +101,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).
