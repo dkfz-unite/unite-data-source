@@ -51,8 +51,11 @@ There are no test projects.
 
 ### Build and run
 
+The project targets .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images, so local builds need the .NET 11 SDK.
+
 ```sh
-dotnet build Unite.Data.Source.sln
+dotnet build Unite.Data.Source.slnx
 dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.Web
 ```
 
@@ -73,7 +76,7 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
   `Docs/types.md`. See
   [Integrating a new data type](../unite-meta/docs/integrating-a-data-type.md).
 - **Types without support yet**: radiomics (`img-rad`) and drug screenings
-  (`spe-drg`) are defined but not routed (Jira UND-1077). CT (`ct`) is routed,
+  (`spe-drg`) are defined but not routed (dkfz-unite/unite-tracking#89). CT (`ct`) is routed,
   but CT is a planned future type and the images feed has no CT endpoint yet.
 - **Caches** are keyed by relative path only. Changing a file does not trigger
   a new upload. Sample and result sheets are re-read every pass and each listed
@@ -84,7 +87,7 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
   (donors, treatments, specimens, interventions) are cached as a whole. Resubmission is
   done manually by an administrator, which is intended for now (owner,
   2026-10-12); change detection for data sheets and a management UI (portal
-  plugin) are planned (Jira UND-1078, UND-1079).
+  plugin) are planned (Improvements and Ideas, dkfz-unite/unite-tracking#35).
 - **Paths** from sheets must stay inside the configured folder
   (`ValidateFilePath`); keep this check for any new path input.
 - Uploads go through the portal, so they pass the portal's worker-token check
@@ -92,7 +95,8 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
 
 ### Shared libraries
 
-`Unite.Essentials` 1.4.0 (latest 1.6.0), `Unite.Essentials.Tsv` 4.2.0.
+`Unite.Essentials` 2.0.0 (the .NET 11 version), `Unite.Essentials.Tsv` 4.2.0.
+There are no request validators, so FluentValidation is not referenced.
 
 ### CI
 
@@ -101,5 +105,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).
