@@ -92,7 +92,8 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
 
 ### Shared libraries
 
-`Unite.Essentials` 1.4.0 (latest 1.6.0), `Unite.Essentials.Tsv` 4.2.0.
+`Unite.Essentials` and `Unite.Essentials.Tsv`; the project files hold the
+pinned versions.
 
 ### CI
 
