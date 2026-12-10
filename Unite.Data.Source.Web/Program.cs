@@ -1,4 +1,3 @@
-using FluentValidation.AspNetCore;
 using Unite.Data.Source.Web.Configuration.Extensions;
 
 
@@ -17,8 +16,6 @@ builder.Services.AddAuthentication(options => options.AddJwtAuthenticationOption
 
 builder.Services.AddControllers(options => options.AddMvcOptions())
                 .AddJsonOptions(options => options.AddJsonOptions());
-
-builder.Services.AddFluentValidationAutoValidation();
 
 var app = builder.Build();
 

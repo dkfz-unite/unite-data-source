@@ -51,8 +51,11 @@ There are no test projects.
 
 ### Build and run
 
+The project targets .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images, so local builds need the .NET 11 SDK.
+
 ```sh
-dotnet build Unite.Data.Source.sln
+dotnet build Unite.Data.Source.slnx
 dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.Web
 ```
 
@@ -92,7 +95,8 @@ dotnet run --project Unite.Data.Source.Web --launch-profile Unite.Data.Source.We
 
 ### Shared libraries
 
-`Unite.Essentials` 1.4.0 (latest 1.6.0), `Unite.Essentials.Tsv` 4.2.0.
+`Unite.Essentials` 2.0.0 (the .NET 11 version), `Unite.Essentials.Tsv` 4.2.0.
+There are no request validators, so FluentValidation is not referenced.
 
 ### CI
 
